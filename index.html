@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>إدارة الصيدلية</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <h1>نظام إدارة الصيدلية</h1>
+    <button id="go-to-invoices">عرض الفواتير غير المدفوعة</button>
+
+    <div class="container">
+      <div class="form-container">
+        <h2>إضافة / تعديل دواء</h2>
+        <form id="medication-form">
+          <input type="hidden" id="medication-id" />
+          <div class="form-group">
+            <label for="trade-name">الاسم التجاري</label>
+            <input type="text" id="trade-name" required />
+          </div>
+          <div class="form-group">
+            <label for="active-ingredient">المادة الفعالة</label>
+            <input type="text" id="active-ingredient" />
+          </div>
+          <div class="form-group">
+            <label for="price">السعر</label>
+            <input type="number" id="price" step="0.01" required />
+          </div>
+          <div class="form-group">
+            <label for="quantity">الكمية</label>
+            <input type="number" id="quantity" required />
+          </div>
+          <div class="form-group">
+            <label for="expiry-date">تاريخ الصلاحية</label>
+            <input type="date" id="expiry-date" />
+          </div>
+          <div class="form-actions">
+            <button type="submit">إضافة دواء</button>
+            <button type="button" id="cancel-update" style="display: none;">إلغاء التعديل</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="inventory-container">
+        <h2>المخزون</h2>
+        <input type="text" id="search-input" placeholder="ابحث بالاسم التجاري أو المادة الفعالة..." />
+        <table id="medications-table">
+          <thead>
+            <tr>
+              <th>الاسم التجاري</th>
+              <th>المادة الفعالة</th>
+              <th>السعر</th>
+              <th>الكمية</th>
+              <th>تاريخ الصلاحية</th>
+              <th>الباركود</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- سيتم ملء الصفوف هنا باستخدام JavaScript -->
+          </tbody>
+        </table>
+      </div>
+      <div class="pos-container">
+        <h2>نقطة البيع (POS)</h2>
+        <div class="form-group">
+          <label for="barcode-scan">مسح الباركود</label>
+          <input type="text" id="barcode-scan" placeholder="امسح الباركود أو أدخله يدويًا..." />
+        </div>
+        <table id="sale-items-table">
+          <thead>
+            <tr>
+              <th>الدواء</th>
+              <th>الكمية</th>
+              <th>السعر</th>
+              <th>الإجمالي</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- أصناف الفاتورة الحالية -->
+          </tbody>
+        </table>
+        <div class="sale-summary">
+          <h3>الإجمالي: <span id="total-price">0.00</span></h3>
+        </div>
+        <div class="form-actions">
+          <button id="complete-sale">إتمام البيع (مدفوع)</button>
+          <button id="save-unpaid">حفظ (غير مدفوع)</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
